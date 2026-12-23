@@ -134,9 +134,11 @@ class RosSensorBridge:
             for name in self._camera_names:
                 namespace, _ = CAMERAS[name]
                 root = f"/realsense/{namespace}"
+                # The robot's hand cameras publish their colour as image_rect_raw.
+                color = "color/image_raw" if namespace == "head" else "color/image_rect_raw"
                 for key, msg_type, suffix in (
-                    ("rgb", Image, "color/image_raw"),
-                    ("jpeg", CompressedImage, "color/image_raw/compressed"),
+                    ("rgb", Image, color),
+                    ("jpeg", CompressedImage, f"{color}/compressed"),
                     ("depth", Image, "aligned_depth_to_color/image_raw"),
                     ("png", CompressedImage, "aligned_depth_to_color/image_raw/compressedDepth"),
                     ("info", CameraInfo, "color/camera_info"),
